@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+// valgknapperne i spillet
+.choice-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: $soft;
+  color: $text;
+  font-weight: 700;
+
+  &:hover { background: #d8dadf; }
+
+  // den primære blå knap
+  &--primary {
+    background: $blue;
+    color: #fff;
+  }
+}
+
+// fortsæt-knappen inde i feedback-boksen
+.continue-btn {
+  margin-top: 12px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: $blue;
+  color: #fff;
+  font-weight: 800;
+}

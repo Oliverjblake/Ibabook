@@ -1,0 +1,294 @@
+@use "../abstracts" as *;
+
+// generelt card - bruges som base for det meste
+.card {
+  @include card;
+  margin-bottom: 16px;
+}
+
+// opret-opslag boksen
+.composer {
+  padding: 12px 16px 8px;
+
+  &__top {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $line;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding-top: 8px;
+
+    button {
+      height: 36px;
+      border-radius: 8px;
+      background: transparent;
+      color: $muted;
+      font-weight: 600;
+
+      &:hover { background: $bg; }
+    }
+  }
+}
+
+// den falske inputfelt der starter spillet
+.fake-input {
+  flex: 1;
+  height: 40px;
+  border-radius: 999px;
+  text-align: left;
+  padding: 0 16px;
+  color: $muted;
+  background: $bg;
+
+  &:hover { background: $soft; }
+}
+
+// stories-rækken
+.stories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.story {
+  position: relative;
+  min-height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 10px;
+  display: flex;
+  align-items: flex-end;
+  background-color: #6b7280;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  box-shadow: $shadow;
+  font-size: 13px;
+
+  // mørk gradient i bunden
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, rgba(0,0,0,.45) 72%, rgba(0,0,0,.62) 100%);
+  }
+
+  strong, span { position: relative; z-index: 1; }
+  strong { font-size: 12px; line-height: 1.2; }
+
+  // den første story er "opret ny"
+  &--create {
+    background: $card;
+    color: $text;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+
+    &::before { background: linear-gradient(to top, rgba(0,0,0,.06), rgba(0,0,0,0)); }
+
+    span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: $blue;
+      border: 3px solid #fff;
+      color: #fff;
+      font-size: 20px;
+    }
+  }
+
+  // story baggrundsbilleder
+  &--one   { background-image: url('../img/nadiastory.jpeg'); }
+  &--two   { background-image: url('../img/ibakoldingstory.jpg'); }
+  &--three { background-image: url('../img/lailastory.png'); }
+  &--four  { background-image: url('../img/normalstory.jpeg'); }
+
+  @include mobile {
+    min-height: 128px;
+  }
+}
+
+// story-create ikonet
+.story-create-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $blue;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 20px;
+
+  img {
+    width: 16px;
+    height: 16px;
+    display: block;
+    object-fit: contain;
+  }
+}
+
+// opslag i feedet
+.post {
+  padding: 12px 0 0;
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px 10px;
+
+    > div:nth-child(2) { flex: 1; }
+
+    button {
+      background: transparent;
+      color: $muted;
+      font-size: 20px;
+    }
+
+    p {
+      color: $muted;
+      font-size: 12px;
+    }
+  }
+
+  > p { padding: 0 12px 12px; }
+
+  &__likes {
+    padding: 0 12px 10px;
+    color: $muted;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    span {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: $blue;
+      color: white;
+      font-size: 12px;
+    }
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid $line;
+    padding: 4px 10px;
+
+    button {
+      height: 36px;
+      border-radius: 6px;
+      background: transparent;
+      color: $muted;
+      font-weight: 700;
+
+      &:hover { background: $bg; }
+    }
+  }
+}
+
+// reklame-visuals
+.ad-visual {
+  min-height: 320px;
+  padding: 28px 24px;
+  background: white;
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  // billedreklame
+  &--image {
+    min-height: auto;
+    padding: 0;
+    background: #fff;
+    display: block;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: cover;
+    }
+  }
+}
+
+// sponsor-bokse i højre sidebar
+.sponsor {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+
+  &__img {
+    position: relative;
+    height: 94px;
+    border-radius: 8px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 900;
+    overflow: hidden;
+
+    &--photo {
+      height: 94px;
+      padding: 0;
+      background: #f7f7f7;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    &--iba { background: #eef3ff; }
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+// sidebar ikoner
+.side-icon-img {
+  width: 28px;
+  height: 28px;
+  display: grid !important; // override nødvendig her
+  place-items: center;
+
+  img {
+    width: 14px;
+    height: 14px;
+    display: block;
+    object-fit: contain;
+  }
+}

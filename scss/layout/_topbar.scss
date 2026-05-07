@@ -1,0 +1,153 @@
+@use "../abstracts" as *;
+
+// den øverste bjælke - fixed så den altid er synlig
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: $topbar-height;
+  display: grid;
+  // tre kolonner ligesom facebook
+  grid-template-columns: minmax(230px, 1fr) minmax(260px, 680px) minmax(230px, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: $card;
+  border-bottom: 1px solid $line;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+
+  &__left, &__right, &__center {
+    display: flex;
+    align-items: center;
+  }
+
+  &__left { gap: 8px; }
+  &__right { justify-content: flex-end; gap: 8px; }
+  &__center { justify-content: center; gap: 8px; }
+}
+
+// logo-knappen
+.brand {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $blue;
+  color: white;
+  font-weight: 900;
+  font-size: 30px;
+  text-decoration: none;
+  line-height: 1;
+
+  // billedversionen af logoet
+  &--image {
+    background: #fff;
+    overflow: hidden;
+    border: 1px solid $line;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+}
+
+// søgefeltet
+.search {
+  width: min(240px, 100%);
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: $bg;
+  color: $muted;
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: $text;
+  }
+}
+
+// nav-ikonerne i midten
+.nav-icon {
+  position: relative;
+  width: 96px;
+  height: 52px;
+  color: $muted;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 22px;
+
+  &:hover { background: $soft; }
+
+  &--active {
+    color: $blue;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: $blue;
+    }
+
+    .nav-icon__img { transform: translateY(1px); }
+  }
+
+  &__img {
+    width: 26px;
+    height: 26px;
+    display: block;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+}
+
+// de runde knapper til højre
+.circle-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $soft;
+  color: #111;
+
+  &:hover { background: $soft; }
+
+  &__img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    object-fit: contain;
+  }
+}
+
+// notifikations-badge på klokken
+.notification span {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  background: $red;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}

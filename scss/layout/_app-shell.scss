@@ -1,0 +1,280 @@
+@use "../abstracts" as *;
+
+// hoved-layoutet - tre kolonner ligesom facebook
+.shell {
+  padding-top: $topbar-height;
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(420px, 590px) minmax(240px, 320px);
+  justify-content: center;
+  gap: 24px;
+}
+
+// begge sidebars
+.sidebar {
+  position: sticky;
+  top: $topbar-height;
+  height: calc(100vh - $topbar-height);
+  overflow: auto;
+  padding: 16px 12px;
+
+  &--left {
+    justify-self: end;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  &--right {
+    justify-self: start;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid $line;
+    margin: 10px 8px;
+  }
+
+  h2 {
+    margin: 14px 8px 6px;
+    color: $muted;
+    font-size: 16px;
+  }
+}
+
+// profil-rækken øverst i venstre sidebar
+.profile-row {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+// links i sidebaren
+.side-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  color: $text;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover { background: $soft; }
+
+  span:first-child {
+    width: 28px;
+    display: grid;
+    place-items: center;
+  }
+}
+
+// sidefod-links
+.footer-links {
+  color: $muted;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 20px 8px;
+}
+
+// genvejs-thumbnails
+.shortcut {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #9ad; // default farve hvis ingen billede
+
+  &--img {
+    overflow: hidden;
+    background: #d8dde8;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+// selve feed-kolonnen
+.feed {
+  width: 100%;
+  padding: 16px 0 48px;
+}
+
+// avatar - bruges mange steder
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1b74e4, #43c6ac);
+  color: white;
+  font-weight: 800;
+  flex: 0 0 auto;
+
+  &--small { width: 40px; height: 40px; }
+  &--page { background: #242526; }
+
+  // avatars med billede i stedet for initialer
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+  }
+}
+
+// sidepanelerne til højre
+.side-card {
+  padding: 12px 8px;
+  border-bottom: 1px solid $line;
+
+  h2 {
+    margin: 0 0 12px;
+    color: $muted;
+    font-size: 16px;
+  }
+}
+
+// status-rækker med ikon, tekst og tal
+.status-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+
+  p { color: $muted; }
+}
+
+// kontakter
+.contacts {
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: $muted;
+  }
+
+  a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 36px;
+    color: $text;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 4px;
+
+    &:hover { background: $soft; }
+  }
+}
+
+// kontakt-avatars
+.contact-avatar {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  display: block;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  // grøn prik = online
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $green;
+    border: 2px solid $bg;
+  }
+}
+
+// responsive - tablet
+@media (max-width: 1100px) {
+  .topbar {
+    grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.5fr) minmax(170px, 1fr);
+  }
+
+  .nav-icon { width: 64px; }
+
+  // venstre sidebar skrumper til ikoner kun
+  .shell {
+    grid-template-columns: 76px minmax(420px, 590px) minmax(220px, 300px);
+    gap: 14px;
+  }
+
+  .sidebar--left {
+    max-width: 76px;
+
+    strong, h2,
+    .side-link:not(:has(span)),
+    .side-link { font-size: 0; }
+
+    .side-link span,
+    .profile-row .avatar { font-size: 16px; }
+  }
+
+  .footer-links { display: none; }
+}
+
+// responsive - mobil
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .topbar__center { display: none; }
+
+  .shell {
+    grid-template-columns: 1fr;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  // sidebars skjules på mobil
+  .sidebar { display: none; }
+
+  .feed {
+    max-width: 590px;
+    margin: 0 auto;
+  }
+}
+
+// lille mobil
+@include mobile {
+  .topbar {
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .search {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+
+    input { display: none; }
+  }
+
+  .circle-btn { width: 36px; height: 36px; }
+}

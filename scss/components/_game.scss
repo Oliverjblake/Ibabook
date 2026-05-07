@@ -1,0 +1,166 @@
+@use "../abstracts" as *;
+
+// spil-panelet i midten af feedet
+.game-panel {
+  padding: 16px;
+  // en diskret blå kant for at markere at det er interaktivt
+  border: 2px solid rgba(24,119,242,.12);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+}
+
+// lille label over titlen
+.eyebrow {
+  margin: 0 0 4px;
+  color: $blue;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+// score-pille i øverste hjørne
+.score-pill {
+  min-width: 78px;
+  height: 42px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #e7f3ff;
+  color: $blue;
+  font-weight: 900;
+
+  @include mobile {
+    align-self: flex-start;
+  }
+}
+
+// progress bar
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: $soft;
+  overflow: hidden;
+  margin: 14px 0;
+
+  &__bar {
+    height: 100%;
+    background: $blue;
+    transition: width .25s ease;
+  }
+}
+
+// selve scenarie-kortet der ligner et opslag
+.scenario-post {
+  border: 1px solid $line;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    p {
+      color: $muted;
+      font-size: 12px;
+    }
+  }
+}
+
+// knapperne til valgene
+.choice-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+// feedback-boksen der vises efter et valg
+.feedback {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f7f8fa;
+  border: 1px solid $line;
+
+  &.hidden { display: none; }
+
+  p { margin: 8px 0 0; }
+
+  // point-badge - grøn eller rød
+  &__points {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+    color: #fff;
+
+    &.positive { background: $green; }
+    &.negative { background: $red; }
+  }
+}
+
+// badge notifikation
+.badge-unlocked {
+  color: #9a6700;
+  font-weight: 700;
+}
+
+// resultat-kortet til sidst
+.result-card {
+  text-align: center;
+  padding: 18px 8px;
+
+  &__score {
+    margin: 0 auto 10px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e7f3ff;
+    color: $blue;
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  h2 { margin: 0 0 8px; }
+
+  p {
+    max-width: 420px;
+    margin: 0 auto 12px;
+    color: $muted;
+  }
+
+  ul {
+    text-align: left;
+    max-width: 430px;
+    margin: 12px auto 0;
+    line-height: 1.7;
+  }
+}
+
+// liste med optjente badges
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+
+  span {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: $soft;
+    font-weight: 700;
+  }
+}

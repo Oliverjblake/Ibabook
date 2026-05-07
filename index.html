@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibabook | Sikker på SoMe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar" aria-label="Topnavigation">
+    <div class="topbar__left">
+      <a class="brand brand--image" href="#" aria-label="Ibabook forside"><img src="img/ibabooklogo.png" alt="Ibabook logo" /></a>
+      <label class="search" aria-label="Søg på Ibabook">
+        <span>🔎</span>
+        <input type="search" placeholder="Søg på Ibabook" />
+      </label>
+    </div>
+
+    <nav class="topbar__center" aria-label="Hovednavigation">
+      <button class="nav-icon nav-icon--active" aria-label="Startside"><img class="nav-icon__img" src="img/ikon-hjem.svg" alt="" /></button>
+      <button class="nav-icon" aria-label="Video"><img class="nav-icon__img" src="img/ikon-video.svg" alt="" /></button>
+      <button class="nav-icon" aria-label="Butik"><img class="nav-icon__img" src="img/ikon-butik.svg" alt="" /></button>
+      <button class="nav-icon" aria-label="Profil"><img class="nav-icon__img" src="img/ikon-profil.svg" alt="" /></button>
+      <button class="nav-icon" aria-label="Spil"><img class="nav-icon__img" src="img/ikon-spil.svg" alt="" /></button>
+    </nav>
+
+    <div class="topbar__right">
+      <button class="circle-btn" aria-label="Menu"><img class="circle-btn__img" src="img/ikon-grid.svg" alt="" /></button>
+      <button class="circle-btn" aria-label="Messenger"><img class="circle-btn__img" src="img/ikon-messenger.svg" alt="" /></button>
+      <button class="circle-btn notification" aria-label="Notifikationer"><img class="circle-btn__img" src="img/ikon-klokke.svg" alt="" /><span>3</span></button>
+      <div class="avatar avatar--small avatar--page-image" aria-label="Din profil"><img src="img/profilbillede.png" alt="Din profil" /></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar sidebar--left" aria-label="Venstre navigation">
+      <div class="profile-row">
+        <div class="avatar avatar--page-image"><img src="img/profilbillede.png" alt="Din profil" /></div>
+        <strong>Din profil</strong>
+      </div>
+      <a class="side-link" href="#"><span>✨</span> Meta AI</a>
+      <a class="side-link" href="#"><span>👥</span> Venner</a>
+      <a class="side-link" href="#"><span>📊</span> Kontrolpanel</a>
+      <a class="side-link" href="#"><span>🌐</span> Grupper</a>
+      <a class="side-link" href="#"><span>🔖</span> Gemt</a>
+      <a class="side-link" href="#"><span class="side-icon-img"><img src="img/ikon-pil-ned.svg" alt="" /></span> Se mere</a>
+
+      <hr />
+      <h2>Dine genveje</h2>
+      <a class="side-link" href="#"><span class="shortcut shortcut--img"><img src="img/iba.jpg" alt="IBA sommer 2025 - MMD Online" /></span> IBA sommer 2025 - MMD Online</a>
+      <a class="side-link" href="#"><span class="shortcut shortcut--img"><img src="img/webudviklere.jpg" alt="Danske Grafikere &amp; Webudviklere" /></span> Danske Grafikere &amp; Webudviklere</a>
+      <a class="side-link" href="#"><span class="shortcut shortcut--img"><img src="img/donald trump.jpg" alt="For alle os der hader Donald Trump" /></span> For alle os der hader Donald Trump</a>
+      <a class="side-link" href="#"><span class="shortcut shortcut--img"><img src="img/bolognese.jpg" alt="Jagten på den Legendariske Bolognese" /></span> Jagten på den Legendariske Bolognese</a>
+      <p class="footer-links">Beskyttelse af personoplysninger · Vilkår · Annoncering · Cookies</p>
+    </aside>
+
+    <section class="feed" aria-label="Interaktivt feed">
+      <section class="composer card" aria-label="Opret opslag">
+        <div class="composer__top">
+          <div class="avatar avatar--page-image"><img src="img/profilbillede.png" alt="Din profil" /></div>
+          <button id="startGameBtn" class="fake-input">Hvad har du på hjertet?</button>
+        </div>
+        <div class="composer__actions">
+          <button>🎥 Live</button>
+          <button>🖼️ Billede</button>
+          <button>😊 Følelse</button>
+        </div>
+      </section>
+
+      <section class="stories" aria-label="Stories">
+        <article class="story story--create"><span class="story-create-icon"><img src="img/ikon-plus.svg" alt="" /></span><strong>Opret story</strong></article>
+        <article class="story story--one"><strong>Nadia</strong></article>
+        <article class="story story--two"><strong>IBA Kolding</strong></article>
+        <article class="story story--three"><strong>Laila</strong></article>
+        <article class="story story--four"><strong>NORMAL</strong></article>
+      </section>
+
+      <section class="game-panel card" aria-live="polite">
+        <div class="game-panel__header">
+          <div>
+            <p class="eyebrow">Sikker på SoMe?</p>
+            <h1 id="sceneTitle">Kan du klare en studiedag på sociale medier?</h1>
+          </div>
+          <div class="score-pill"><span id="scoreValue">50</span>/100</div>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar" class="progress__bar" style="width: 0%"></div>
+        </div>
+
+        <div id="sceneContent" class="scene-content"></div>
+        <div id="choices" class="choice-grid"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </section>
+
+      <section class="post card">
+        <div class="post__head">
+          <div class="avatar avatar--page avatar--page-image"><img src="img/kaffememe.jpg" alt="MMD Memes &amp; Kaffe" /></div>
+          <div>
+            <strong>MMD Memes &amp; Kaffe</strong>
+            <p>20 min. · 🌐</p>
+          </div>
+          <button aria-label="Mere">···</button>
+        </div>
+        <p>Er det bare os, eller er der altid én i klassen, der klikker på et sketchy link, fordi der står “gratis eksamensnoter”? 👀</p>
+        <div class="post__likes"><span>👍</span> 20</div>
+        <div class="post__actions"><button>Synes godt om</button><button>Kommentér</button><button>Del</button></div>
+      </section>
+
+      <section class="post card post--ad post--ad-normal">
+        <div class="post__head">
+          <div class="avatar avatar--page">N</div>
+          <div><strong>NORMAL</strong><p>Sponsoreret · 🌐</p></div>
+          <button aria-label="Luk">×</button>
+        </div>
+        <div class="ad-visual ad-visual--image">
+          <img src="img/normalreklame2.jpg" alt="NORMAL reklame" />
+        </div>
+        <div class="post__actions"><button>Synes godt om</button><button>Kommentér</button><button>Del</button></div>
+      </section>
+    </section>
+
+    <aside class="sidebar sidebar--right" aria-label="Højre sidebar">
+      <section class="side-card">
+        <h2>Sponsoreret</h2>
+        <div class="sponsor sponsor--normal">
+          <div class="sponsor__img sponsor__img--photo">
+            <img src="img/normalreklame1.jpg" alt="NORMAL reklame" />
+          </div>
+          <p><strong>NORMAL</strong><br>Du gik efter shampoo. Du kom ud med en livsstil.</p>
+        </div>
+        <div class="sponsor sponsor--iba">
+          <div class="sponsor__img sponsor__img--photo sponsor__img--iba">
+            <img src="img/ibareklame1.jpg" alt="IBA reklame" />
+          </div>
+          <p><strong>IBA</strong><br>For dig der både vil netværke, lære og stadig nå din kaffe.</p>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h2>Din digitale overlevelse</h2>
+        <div class="status-row"><span>🛡️</span><p>Sikkerhedsscore</p><strong id="sideScore">50</strong></div>
+        <div class="status-row"><span>🏅</span><p>Badges</p><strong id="badgeCount">0</strong></div>
+      </section>
+
+      <section class="side-card contacts">
+        <div class="contacts__top"><h2>Kontakter</h2><span>🔎 ···</span></div>
+        <a href="#"><span class="contact-avatar"><img src="img/nicolas.jpg" alt="Nicolas" /></span> Nicolas</a>
+        <a href="#"><span class="contact-avatar"><img src="img/nadia.png" alt="Nadia" /></span> Nadia</a>
+        <a href="#"><span class="contact-avatar"><img src="img/laila.png" alt="Laila" /></span> Laila</a>
+      </section>
+    </aside>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

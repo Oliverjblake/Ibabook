@@ -1,0 +1,45 @@
+// Full SCSS source. This project also includes compiled css/style.css.
+
+$color-primary: #1877f2;
+$color-primary-dark: #145dbd;
+$color-bg: #f0f2f5;
+$color-surface: #ffffff;
+$color-text: #1c1e21;
+$color-muted: #65676b;
+$color-border: #dddfe2;
+$color-success: #1f9d55;
+$color-warning: #f59e0b;
+$color-danger: #dc2626;
+
+$space-xs: .35rem;
+$space-sm: .65rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+
+$radius-sm: .65rem;
+$radius-md: .9rem;
+$radius-lg: 1.25rem;
+$shadow-soft: 0 10px 28px rgba(0, 0, 0, .08);
+$font-main: 'Inter', Arial, sans-serif;
+
+@mixin card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-soft;
+}
+
+@mixin desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 720px) {
+    @content;
+  }
+}
+
+/* Add component/layout partials based on css/style.css or split this file into partials. */
